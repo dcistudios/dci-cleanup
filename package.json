@@ -6,7 +6,8 @@
   "scripts": {
     "start": "bun run src/index.ts",
     "test": "bun test",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "scan": "bun run src/index.ts --scan"
   },
   "dependencies": {
     "discord.js-selfbot-v13": "^3.7.0",
