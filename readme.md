@@ -1,143 +1,60 @@
-# <p align="center">🧹 dci-cleanup</p>
+<div align="center">
+  <h1>dci-cleanup</h1>
+  <p>Keep your Discord server list under control.</p>
+  <a href="https://dcistudios.xyz">Website</a> ·
+  <a href="https://github.com/dcistudios/dci-cleanup/issues">Issues</a>
+</div>
 
-<p align="center">
-  <img src="https://readme-typing-svg.herokuapp.com?font=Fira+Code&pause=1000&color=38BDF8&center=true&vCenter=true&width=500&lines=Discord+Server+Cleanup+Tool;Scan+%7C+Review+%7C+Leave;Declutter+Your+Discord+Account;Built+by+DCI+Studios" />
-</p>
+## About
 
------
+dci-cleanup is a command-line tool for reviewing Discord servers you no longer actively participate in. It scans your message history, identifies potential cleanup candidates, and lets you decide which servers to leave.
 
-## 👋 What is dci-cleanup?
+It runs locally using Bun and TypeScript.
 
-**dci-cleanup** is a lightweight Python tool that scans all Discord servers your account is in, identifies ones you’ve been inactive in, and lets you leave them — one by one, interactively.
+## Features
 
-> ⚠️ This tool uses a **Discord user token**, not a bot token. Use responsibly and at your own risk. Self-bots violate Discord’s Terms of Service.
+- Configurable inactivity threshold
+- Interactive server selection and confirmation
+- Separate results for active, inactive and unknown servers
+- Protection for owned servers and configured server IDs
+- Dry-run mode
+- Read-only server count and target calculation
 
------
+## Getting started
 
-## ⚙️ Features
+Install [Bun](https://bun.sh), then run:
 
-- 🔍 Scans all servers for inactivity
-- ⏱ Configurable inactivity threshold (default: 30 days)
-- 🖱 Interactive prompt — you choose which servers to leave
-- 📅 Displays last activity date per server
-- 📡 Live scan progress shown in status
-
------
-
-## 🚀 Getting Started
-
-### Installation
-
-```bash
+```sh
 git clone https://github.com/dcistudios/dci-cleanup.git
 cd dci-cleanup
-pip install -r requirements.txt
-```
-
-### Configuration
-
-```bash
+bun install
 cp .env.example .env
 ```
 
-Edit `.env`:
+Configure your local environment before running the CLI. The inactivity threshold defaults to 30 days. Set `PROTECTED_GUILDS` to a comma-separated list of server IDs you want to keep.
 
-```env
-DISCORD_TOKEN=your_discord_token_here
-INACTIVE_DAYS=30
+## Usage
+
+Run `bun run scan` to count joined servers and see how many you need to leave to reach 99 or fewer. This does not scan message history or leave any servers.
+
+```sh
+bun start --dry-run
+bun start
 ```
 
-|Variable       |Description                                   |Default |
-|---------------|----------------------------------------------|--------|
-|`DISCORD_TOKEN`|Your Discord user token                       |Required|
-|`INACTIVE_DAYS`|Days without activity before flagging a server|`30`    |
+Review the scan results and select the servers you want to leave. The tool asks for confirmation before making changes.
 
------
+## Limitations
 
-## 🖥 Usage
+Message history is scanned with a bounded page limit. Incomplete or inaccessible history is treated as unknown. Threads, voice activity and other interactions may not be represented, so review candidates carefully.
 
-```bash
-python discord_cleanup.py
+This project uses unofficial Discord user-account automation. Discord prohibits self-bots, and using them may result in account suspension. Never share account credentials or commit your local environment file.
+
+## Development
+
+```sh
+bun test
+bun run typecheck
 ```
 
-Or via the shell script:
-
-```bash
-bash clean.sh
-```
-
-The tool will:
-
-1. Log in and scan all your servers
-1. Flag servers where you haven’t sent a message within the threshold
-1. Prompt you for each inactive server: `Would you like to leave? (y/n)`
-1. Leave the ones you confirm
-
------
-
-## 🔑 How to Get Your Discord Token
-
-1. Open Discord in your browser
-1. Press `F12` to open DevTools
-1. Go to the **Network** tab and filter by `api`
-1. Perform any action (send a message, switch channels)
-1. Find a request and copy the `Authorization` header value
-
-> 🔐 Never share your token. It grants full access to your account.
-
------
-
-## 🧠 Tech Stack
-
-<p align="center">
-  <img src="https://skillicons.dev/icons?i=py,linux,github" />
-</p>
-
-```
-Python
-discord.py
-python-dotenv
-Shell
-```
-
------
-
-## 🌐 Official Links
-
-<p align="center">
-  <a href="https://dcistudios.xyz">
-    <img src="https://img.shields.io/badge/DCI_Studios-Website-38BDF8?style=for-the-badge" />
-  </a>
-  <a href="https://hosting.dcistudios.xyz">
-    <img src="https://img.shields.io/badge/DCI_Hosting-Infrastructure-0EA5E9?style=for-the-badge" />
-  </a>
-  <a href="https://forums.dcistudios.xyz">
-    <img src="https://img.shields.io/badge/DCI_Forums-Community-8B5CF6?style=for-the-badge" />
-  </a>
-  <a href="https://thecarter.xyz">
-    <img src="https://img.shields.io/badge/Carter-Portfolio-6366F1?style=for-the-badge" />
-  </a>
-</p>
-
------
-
-## 📬 Contact
-
-<p align="center">
-  <a href="mailto:developer@dcistudios.xyz">
-    <img src="https://img.shields.io/badge/Email-developer@dcistudios.xyz-D14836?style=flat-square&logo=gmail&logoColor=white" />
-  </a>
-</p>
-
------
-
-## 👑 Leadership
-
-**Owner & Founder:** Carter  
-**Organization:** DCI Studios
-
------
-
-<p align="center">
-<b>DCI Studios — Architecting Excellence.</b>
-</p>
+Report bugs or suggest improvements through [GitHub Issues](https://github.com/dcistudios/dci-cleanup/issues).
