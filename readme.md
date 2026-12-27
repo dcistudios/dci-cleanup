@@ -18,6 +18,7 @@ It runs locally using Bun and TypeScript.
 - Separate results for active, inactive and unknown servers
 - Protection for owned servers and configured server IDs
 - Dry-run mode
+- Read-only server count and target calculation
 
 ## Getting started
 
@@ -33,6 +34,8 @@ cp .env.example .env
 Configure your local environment before running the CLI. The inactivity threshold defaults to 30 days. Set `PROTECTED_GUILDS` to a comma-separated list of server IDs you want to keep.
 
 ## Usage
+
+Run `bun run scan` to count joined servers and see how many you need to leave to reach 99 or fewer. This does not scan message history or leave any servers.
 
 ```sh
 bun start --dry-run
