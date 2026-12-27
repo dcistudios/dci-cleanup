@@ -4,12 +4,13 @@ import { classify, type Sample } from "./activity";
 
 const token = process.env.DISCORD_TOKEN;
 const days = Number(process.env.INACTIVE_DAYS ?? 30);
+const scanOnly = process.argv.includes("--scan") || process.argv.slice(2).includes("scan");
 const dryRun = process.argv.includes("--dry-run");
 const protectedIds = new Set((process.env.PROTECTED_GUILDS ?? "").split(",").map(s => s.trim()).filter(Boolean));
 
 async function main() {
   if (!token) throw new Error("DISCORD_TOKEN is required.");
-  if (!Number.isSafeInteger(days) || days < 1 || days > 3650) throw new Error("INACTIVE_DAYS must be an integer from 1 to 3650.");
+  if (!scanOnly && (!Number.isSafeInteger(days) || days < 1 || days > 3650)) throw new Error("INACTIVE_DAYS must be an integer from 1 to 3650.");
   const client = new Client();
   try {
     const ready = new Promise<void>(resolve => client.once("ready", () => resolve()));
@@ -19,6 +20,15 @@ async function main() {
     log.info("Signed in as " + client.user?.tag + " | " + days + " days" + (dryRun ? " | dry run" : ""));
     const cutoff = Date.now() - days * 86400000;
     const guilds = [...client.guilds.cache.values()];
+    if (scanOnly) {
+      const total = guilds.length;
+      const needed = Math.max(0, total - 99);
+      log.info("Servers joined: " + total);
+      log.info("Target: fewer than 100 servers (99 maximum)");
+      log.info("Servers to leave: " + needed);
+      outro(needed === 0 ? "Already under 100 servers." : "Scan complete. No servers were left.");
+      return;
+    }
     const candidates: {value:string;label:string;hint:string}[] = [];
     const progress = spinner();
     let active = 0, unknown = 0, protectedCount = 0;
